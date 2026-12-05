@@ -487,6 +487,10 @@ function showList(){
   const impIn=el("input",{type:"file",accept:".json,application/json",hidden:true});
   impIn.addEventListener("change",async()=>{const f=impIn.files[0];if(!f)return;try{await LOCAL.importAll(JSON.parse(await f.text()))}catch(e){}impIn.value=""});
   const imp=el("button",{type:"button",class:"btn"},"⬆ Importer");imp.addEventListener("click",()=>impIn.click());
+  const ouvrir=el("button",{type:"button",class:"btn primary",style:"width:100%;font-size:1.1rem"},"⬇ Ouvrir un fichier de l'agent");ouvrir.addEventListener("click",()=>impIn.click());
+  const okImp=el("p",{class:"small",style:"margin:8px 0 0;color:var(--ok);font-weight:600"});
+  impIn.addEventListener("change",()=>{okImp.textContent="✔ Fichier ouvert : les logements sont dans la liste."});
+  view.insertBefore(el("div",{class:"card",style:"margin-top:12px;border:2px solid var(--accent)"},el("h3",{text:"Échanger avec l'agent DPE"}),el("p",{class:"small muted",style:"margin:4px 0 8px",text:"Ouvrez le fichier .json préparé par l'agent (téléchargé depuis Gmail)."}),ouvrir,okImp),view.firstChild);
   view.append(el("div",{class:"card",style:"margin-top:12px"},el("p",{class:"small muted",style:"margin:0 0 8px",text:(LOCAL_memoire?"⚠ Ce navigateur ne permet pas de garder les données : elles seront perdues en fermant la page. Exportez avant de fermer, ou ouvrez le fichier avec Chrome. ":"")+"Version hors ligne : les relevés restent dans cette tablette. Après la visite, avec du réseau : touchez « Envoyer à l'agent », choisissez Gmail et envoyez à diagexpert78@gmail.com."}),el("div",{class:"row"},send,exp,imp,impIn),info));
   const list=el("div",{class:"list"});
   if(!audits.length){list.append(el("div",{class:"card empty"},el("h3",{text:"Aucun logement pour l'instant"}),el("p",{class:"muted",text:"Touchez « + Nouveau logement » en arrivant chez le client. Les étapes vous guident : dossier, logement, murs, fenêtres, chauffage… avec les photos."})))}
@@ -539,4 +543,4 @@ showList();
 })();
 })();
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script></body></html>
+<script>if("serviceWorker" in navigator){var aC=!!navigator.serviceWorker.controller,dejaR=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(aC&&!dejaR){dejaR=true;location.reload()}});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})}</script></body></html>
